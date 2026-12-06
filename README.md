@@ -34,28 +34,6 @@ A hands-on learning environment for 3D analytic geometry: construct objects on t
 - **Scenes** — save/load, export/import JSON (`{app: 'vector3d-lab', version: 1}`), validated on import
 - **Learning** — lessons with quizzes, practice generator, physics demos
 
-## 🧮 Math engine
-
-Pure TypeScript in `src/mathematics/` — Z-up, axis colors X red / Y blue / Z green, `1e-4` epsilon guards, null on degenerate inputs (collinear points, zero vectors). One source of numeric truth for visuals, snapping and equations. Fully unit-tested.
-
-## 🚀 Getting started
-
-```bash
-git clone <your-repo-url> component-on-space && cd component-on-space
-npm install          # Node ≥ 18
-npm run dev          # → http://localhost:1340 (strictPort)
-npm test             # 105 tests
-npm run build        # typecheck + production bundle
-```
-
-## 🛠 Stack
-
-React 18 · TypeScript · Three.js / R3F · Vite 5 · Tailwind 3 (acrylic light UI) · Zustand 4 · GSAP + Framer Motion · KaTeX · Vitest
-
-## 📚 Documentation
-
-Full docs in [`Docs/`](Docs/index.md) — user guide, math engine, architecture, scene format spec, deployment.
-
 ## 📁 Structure
 
 ```
