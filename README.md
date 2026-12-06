@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Optional banner: after uploading Docs/banner.svg to the repo, uncomment the next line:
-<img src="Docs/banner.svg" alt="COMPONENT on space" width="100%" />
+<img src="docs/banner.svg" alt="COMPONENT on space" width="100%" />
 -->
 
 # 🧊 COMPONENT on space
@@ -12,9 +12,6 @@ Build points, vectors, lines and planes in an infinite Z-up space — fly with a
 
 ![React 18](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
-
-
-[📘 Docs](Docs/index.md) · [User Guide](Docs/01-user-guide.md) · [Math Engine](Docs/02-math-engine.md) · [Architecture](Docs/03-architecture.md) · [Scene Format](Docs/04-scene-format.md) · [Development](Docs/05-development.md)
 
 </div>
 
