@@ -12,11 +12,7 @@ Build points, vectors, lines and planes in an infinite Z-up space — fly with a
 
 ![React 18](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
-![Three.js / R3F](https://img.shields.io/badge/Three.js-R3F-black?logo=threedotjs&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-5-646cff?logo=vite&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-105%20%2F%20105-brightgreen?logo=vitest&logoColor=white)
-![UI](https://img.shields.io/badge/UI-acrylic%20light-9be1ff)
-![i18n](https://img.shields.io/badge/language-English-informational)
+
 
 [📘 Docs](Docs/index.md) · [User Guide](Docs/01-user-guide.md) · [Math Engine](Docs/02-math-engine.md) · [Architecture](Docs/03-architecture.md) · [Scene Format](Docs/04-scene-format.md) · [Development](Docs/05-development.md)
 
