@@ -1,0 +1,711 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   VECTOR 3D LAB — Premium Acrylic Design System
+   ============================================================ */
+
+:root {
+  /* Dark theme (default) — deep charcoal / dark navy */
+  --bg: #070a12;
+  --bg-2: #0b111e;
+  --surface: rgba(17, 24, 39, 0.62);
+  --surface-2: rgba(24, 33, 51, 0.58);
+  --surface-3: rgba(31, 42, 64, 0.55);
+  --surface-solid: #131b2c;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.3);
+  --text: #e9eef8;
+  --text-dim: #9aa8c0;
+  --accent: #3b82f6;
+  --accent-2: #22d3ee;
+  --accent-3: #8b5cf6;
+  --good: #34d399;
+  --bad: #fb7185;
+  --warn: #fbbf24;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.55), 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.5), 0 24px 60px rgba(0, 0, 0, 0.45);
+  --blur: saturate(170%) blur(18px);
+  --orb-opacity: 0.55;
+  --grid-line: rgba(148, 163, 184, 0.05);
+  /* vibrant per-item colors (navigation + tools) */
+  --c-home: #22d3ee;
+  --c-lab: #a78bfa;
+  --c-calc: #fbbf24;
+  --c-practice: #fbbf24;
+  --c-about: #34d399;
+  --c-select: #94a3b8;
+  --c-point: #22d3ee;
+  --c-vector: #a78bfa;
+  --c-line: #fbbf24;
+  --c-plane: #f472b6;
+  --c-move: #60a5fa;
+  --c-erase: #fb7185;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f2f5fb;
+  --bg-2: #e9eef7;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-2: rgba(255, 255, 255, 0.84);
+  --surface-3: rgba(255, 255, 255, 0.94);
+  --surface-solid: #ffffff;
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --text: #0f172a;
+  --text-dim: #5b6b85;
+  --accent: #2563eb;
+  --accent-2: #0ea5e9;
+  --accent-3: #8b5cf6;
+  --good: #10b981;
+  --bad: #f43f5e;
+  --warn: #f59e0b;
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 24px rgba(16, 24, 40, 0.1);
+  --shadow-2: 0 2px 8px rgba(16, 24, 40, 0.08), 0 20px 48px rgba(16, 24, 40, 0.16);
+  --orb-opacity: 0.5;
+  --grid-line: rgba(15, 23, 42, 0.045);
+  color-scheme: light;
+}
+
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  :root {
+    --surface: rgba(17, 24, 39, 0.94);
+    --surface-2: rgba(24, 33, 51, 0.94);
+    --surface-3: rgba(31, 42, 64, 0.94);
+  }
+  [data-theme='light'] {
+    --surface: rgba(255, 255, 255, 0.96);
+    --surface-2: rgba(255, 255, 255, 0.97);
+    --surface-3: #ffffff;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  /* Kantumruy Pro ships its own Latin glyphs — English UI uses the same
+     typeface family as Khmer for a perfectly matched look; Inter is the
+     fallback for any glyph it lacks. */
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+/* ---- App background: layered gradients + floating orbs ---- */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(1100px 700px at 85% -10%, rgba(59, 130, 246, 0.16), transparent 60%),
+    radial-gradient(900px 650px at -10% 30%, rgba(34, 211, 238, 0.12), transparent 60%),
+    radial-gradient(800px 700px at 60% 110%, rgba(139, 92, 246, 0.12), transparent 60%),
+    var(--bg);
+  transition: background 0.4s ease;
+}
+[data-theme='light'] .app-bg {
+  background:
+    radial-gradient(1100px 700px at 85% -10%, rgba(59, 130, 246, 0.14), transparent 60%),
+    radial-gradient(900px 650px at -10% 30%, rgba(8, 145, 178, 0.1), transparent 60%),
+    radial-gradient(800px 700px at 60% 110%, rgba(124, 58, 237, 0.08), transparent 60%),
+    var(--bg);
+}
+.app-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(70% 60% at 50% 0%, black, transparent 90%);
+  pointer-events: none;
+}
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: var(--orb-opacity);
+  animation: orbFloat 16s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes orbFloat {
+  from {
+    transform: translateY(-12px) scale(1);
+  }
+  to {
+    transform: translateY(14px) scale(1.06);
+  }
+}
+
+/* ---- Acrylic surfaces — glass reborn ---- */
+.acrylic {
+  background: linear-gradient(160deg, color-mix(in srgb, #ffffff 46%, transparent), color-mix(in srgb, var(--surface) 92%, transparent) 45%, color-mix(in srgb, var(--surface) 97%, transparent));
+  -webkit-backdrop-filter: saturate(190%) blur(22px);
+  backdrop-filter: saturate(190%) blur(22px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.acrylic-2 {
+  background: linear-gradient(160deg, color-mix(in srgb, #ffffff 52%, transparent), color-mix(in srgb, var(--surface-2) 94%, transparent) 50%);
+  -webkit-backdrop-filter: saturate(200%) blur(28px);
+  backdrop-filter: saturate(200%) blur(28px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.acrylic-inset {
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+}
+/* subtle top reflection on floating panels */
+.acrylic-sheen {
+  position: relative;
+}
+.acrylic-sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+[data-theme='light'] .acrylic-sheen::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+}
+
+/* ---- Universal click feedback: springy press scale on EVERY button + nav item ---- */
+button,
+.nav-item {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.35);
+  -webkit-tap-highlight-color: transparent;
+}
+button:active,
+.nav-item:active {
+  transform: scale(0.93);
+}
+
+/* Material-style ripple spawned by the global pointerdown listener in AppShell */
+.ripple {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, currentColor 32%, transparent) 0%, transparent 62%);
+  transform: scale(0);
+  opacity: 0.9;
+  animation: rippleGrow 0.55s ease-out forwards;
+}
+@keyframes rippleGrow {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ripple {
+    display: none;
+  }
+  button:active,
+  .nav-item:active {
+    transform: none;
+  }
+}
+
+/* ---- Buttons ---- */
+@layer components {
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold;
+    min-height: 42px;
+    line-height: 1.3;
+    transition:
+      transform 0.12s ease,
+      background 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-acrylic {
+    background: var(--surface-2);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+  }
+  .btn-acrylic:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border-strong));
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 8px 26px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-dim);
+  }
+  .btn-ghost:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .btn-danger {
+    background: color-mix(in srgb, var(--bad) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent);
+    color: var(--bad);
+  }
+
+  .icon-btn {
+    @apply inline-flex items-center justify-center rounded-xl;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    transition:
+      transform 0.12s ease,
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .icon-btn:active {
+    transform: scale(0.94);
+  }
+
+  /* Floating rounded acrylic bar (lab menu bar) */
+  .bar-float {
+    background: linear-gradient(160deg, color-mix(in srgb, #ffffff 44%, transparent), color-mix(in srgb, var(--surface-solid) 86%, transparent) 50%);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 1.15rem;
+    box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+  @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+    .bar-float {
+      background: var(--surface-solid);
+    }
+  }
+
+  /* Accessible focus ring everywhere */
+  :focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 2px;
+    border-radius: 0.75rem;
+  }
+
+  /* Acrylic bar used for the top lab menu bar & bottom nav — softened translucency
+     that stays readable over the WebGL canvas (low blur radius, higher bg opacity). */
+  .bar-acrylic {
+    background: linear-gradient(160deg, color-mix(in srgb, #ffffff 38%, transparent), color-mix(in srgb, var(--surface-solid) 82%, transparent) 55%);
+    -webkit-backdrop-filter: saturate(170%) blur(16px);
+    backdrop-filter: saturate(170%) blur(16px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.14);
+  }
+  [data-theme='light'] .bar-acrylic {
+    background: color-mix(in srgb, #ffffff 72%, transparent);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+  }
+  /* fallback: no backdrop-filter support → fully opaque (readability first) */
+  @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+    .bar-acrylic {
+      background: var(--surface-solid);
+    }
+  }
+
+  /* Menu button in the lab bar — borderless Fluent-style: transparent on the
+     acrylic bar, softly tinted on hover/active. icon + small label. */
+  .menu-btn {
+    @apply inline-flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg px-2;
+    min-height: 42px;
+    min-width: 46px;
+    max-width: 96px;
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text);
+    border: 1px solid transparent;
+    background: transparent;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .menu-btn > span {
+    @apply w-full truncate text-center;
+  }
+  .menu-btn:hover {
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  .menu-btn:active {
+    transform: scale(0.95);
+  }
+  .menu-btn[data-open='true'] {
+    color: var(--accent-2);
+    border-color: color-mix(in srgb, var(--accent-2) 45%, transparent);
+    background: color-mix(in srgb, var(--accent-2) 14%, transparent);
+  }
+  .menu-btn[data-active='true'] {
+    color: var(--tc, var(--accent-2));
+    border-color: color-mix(in srgb, var(--tc, var(--accent-2)) 45%, transparent);
+    background: color-mix(in srgb, var(--tc, var(--accent-2)) 13%, transparent);
+    box-shadow: none;
+  }
+
+  /* Dropdown popover under a menu button — true acrylic card */
+  .menu-pop {
+    @apply flex flex-col gap-1 rounded-2xl p-2;
+    background: color-mix(in srgb, var(--surface-solid) 88%, transparent);
+    -webkit-backdrop-filter: saturate(170%) blur(20px);
+    backdrop-filter: saturate(170%) blur(20px);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-2);
+    min-width: 200px;
+    animation: popIn 0.22s cubic-bezier(0.2, 1.1, 0.3, 1.15) both;
+    transform-origin: top left;
+  }
+  @keyframes popIn {
+    from {
+      opacity: 0;
+      transform: scale(0.92) translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .menu-item {
+    @apply flex items-center gap-2.5 rounded-xl px-3 py-2 text-left;
+    color: var(--text);
+    transition: background 0.12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .menu-item:hover {
+    background: var(--surface-2);
+    transform: translateX(2px);
+  }
+  .menu-item {
+    transition: background 0.12s ease, transform 0.12s ease;
+  }
+  .menu-item[data-active='true'] {
+    background: color-mix(in srgb, var(--accent-2) 14%, transparent);
+    color: var(--accent-2);
+  }
+  .menu-item-title {
+    @apply text-[12.5px] font-bold;
+  }
+  .menu-item-hint {
+    @apply block text-[10px] font-semibold;
+    color: var(--text-dim);
+  }
+
+  /* Compact tool button — per-tool accent color via --tc (set by data-tool) */
+  .tool-btn {
+    @apply inline-flex shrink-0 flex-row items-center justify-center gap-1.5 rounded-xl;
+    width: 42px;
+    min-height: 40px;
+    padding: 0 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dim);
+    border: 1px solid transparent;
+    transition:
+      background 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease,
+      transform 0.12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tool-btn:active {
+    transform: scale(0.92);
+  }
+  .tool-btn[data-tool='select'] { --tc: var(--c-select); }
+  .tool-btn[data-tool='point'] { --tc: var(--c-point); }
+  .tool-btn[data-tool='vector'] { --tc: var(--c-vector); }
+  .tool-btn[data-tool='line'] { --tc: var(--c-line); }
+  .tool-btn[data-tool='plane'] { --tc: var(--c-plane); }
+  .tool-btn[data-tool='move'] { --tc: var(--c-move); }
+  .tool-btn[data-tool='erase'] { --tc: var(--c-erase); }
+  .tool-btn[data-active='true'] {
+    color: var(--tc, var(--accent-2));
+    border-color: color-mix(in srgb, var(--tc, var(--accent-2)) 45%, transparent);
+    background: color-mix(in srgb, var(--tc, var(--accent-2)) 13%, transparent);
+    animation: toolBreath 2.4s ease-in-out infinite;
+  }
+  @keyframes toolBreath {
+    0%, 100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--tc, var(--accent-2)) 0%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 10px 1px color-mix(in srgb, var(--tc, var(--accent-2)) 22%, transparent);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tool-btn[data-active='true'] {
+      animation: none;
+    }
+  }
+  .tool-btn[data-active='true'] svg {
+    filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--tc, var(--accent-2)) 40%, transparent));
+  }
+  [data-theme='light'] .tool-btn[data-active='true'] {
+    color: var(--tc, var(--accent));
+  }
+  /* square icon-only variant used in the compact bars */
+  .tool-btn.tool-icon {
+    @apply p-0;
+    width: 40px;
+  }
+  /* wide variant with visible label (rare, e.g. settings) */
+  .tool-btn.tool-wide {
+    width: auto;
+    padding: 0 10px;
+  }
+  /* rail variant: icon on top, small label under it (student-friendly) */
+  .tool-btn.tool-labeled {
+    @apply flex-col;
+    width: calc(100% - 6px);
+    min-height: 42px;
+    gap: 1px;
+    padding: 3px 2px;
+    font-size: 8.5px;
+    line-height: 1.15;
+    text-align: center;
+    margin: 0 3px;
+  }
+
+  .field {
+    @apply w-full rounded-xl px-3 text-sm outline-none;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    min-height: 42px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .field:focus {
+    border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  .field::placeholder {
+    color: var(--text-dim);
+    opacity: 0.7;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+  .chip-active {
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-color: transparent;
+  }
+
+  /* Bottom-nav item — per-item accent color via --nc (set inline) */
+  .nav-item {
+    @apply inline-flex flex-1 flex-col items-center justify-center gap-0.5 text-[10.5px] font-bold;
+    min-width: 52px;
+    min-height: 58px;
+    color: var(--text-dim);
+    transition: color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-item:active {
+    transform: scale(0.94);
+  }
+  .nav-item[data-active='true'] {
+    color: var(--nc, var(--accent-2));
+    background: color-mix(in srgb, var(--nc, var(--accent-2)) 15%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nc, var(--accent-2)) 35%, transparent);
+  }
+  [data-theme='light'] .nav-item[data-active='true'] {
+    color: var(--nc, var(--accent));
+  }
+
+  .card-link {
+    @apply block rounded-2xl p-4;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card-link:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    box-shadow: var(--shadow-1);
+  }
+
+  .kbd {
+    @apply inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold;
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    color: var(--text-dim);
+  }
+}
+
+/* ---- Range sliders ---- */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 70%, transparent), color-mix(in srgb, var(--accent-2) 55%, transparent));
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px solid var(--accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+input[type='range']::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+input[type='range']::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px solid var(--accent);
+}
+
+/* ---- KaTeX ---- */
+.tex-block {
+  direction: ltr;
+  text-align: left;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+  scrollbar-width: thin;
+}
+.tex-block .katex-display {
+  margin: 0.35rem 0;
+}
+.tex-inline .katex,
+.tex-block .katex {
+  font-size: 1.04em;
+}
+.katex {
+  color: var(--text);
+}
+
+/* ---- Scrollbars ---- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text-dim) 35%, transparent) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-dim) 35%, transparent);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---- Focus visibility ---- */
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---- Misc helpers ---- */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.text-balance {
+  text-wrap: balance;
+}
+.d3-canvas canvas {
+  touch-action: none;
+  display: block;
+}
+.gradient-text {
+  background: linear-gradient(120deg, var(--accent-2), var(--accent) 55%, var(--accent-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.pulse-dot {
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.shimmer {
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--accent-2) 25%, transparent) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmerMove 2.2s linear infinite;
+}
+@keyframes shimmerMove {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
