@@ -27,17 +27,7 @@ A hands-on learning environment for 3D analytic geometry: construct objects on t
 - **Scenes** — save/load, export/import JSON (`{app: 'vector3d-lab', version: 1}`), validated on import
 - **Learning** — lessons with quizzes, practice generator, physics demos
 
-## 📁 Structure
 
-```
-src/
-├─ app/            # router (/ → /lab)
-├─ components/     # three/ (SceneCanvas, Axes3D, bridge, HUD tracker) · ui/ · layout/
-├─ features/       # vector-lab/ (Workspace, fly HUD, panels) · learning/ · practice/ · physics/
-├─ mathematics/    # pure engine + tests
-├─ state/          # zustand stores (scene, scenes, ui, progress)
-└─ styles/         # acrylic design system
-```
 
 ---
 
